@@ -34,9 +34,6 @@ public sealed class BrowserCacheRule : RuleBase
         yield return PathUtil.Normalize(_userDataDir);
     }
 
-    private static readonly string[] ProfileCandidates =
-        ["Default", "Profile 1", "Profile 2", "Profile 3", "Profile 4", "Profile 5", "Guest Profile"];
-
     private static readonly string[] CacheSubDirs =
     [
         @"Cache\Cache_Data",
@@ -53,6 +50,23 @@ public sealed class BrowserCacheRule : RuleBase
         @"Crashpad\pending",
     ];
 
+    /// <summary>枚举 Chromium 系全部 profile 目录(名称匹配 Default / Profile * / Guest *)。</summary>
+    private static IEnumerable<string> EnumerateProfiles(string userDataDir)
+    {
+        if (!Directory.Exists(userDataDir)) yield break;
+        string[] dirs;
+        try { dirs = Directory.GetDirectories(userDataDir); } catch { yield break; }
+        foreach (var d in dirs)
+        {
+            var name = System.IO.Path.GetFileName(d);
+            if (name.Equals("Default", StringComparison.OrdinalIgnoreCase) ||
+                name.StartsWith("Profile ", StringComparison.OrdinalIgnoreCase) ||
+                name.StartsWith("Profile", StringComparison.OrdinalIgnoreCase) && char.IsDigit(name[^1]) ||
+                name.StartsWith("Guest ", StringComparison.OrdinalIgnoreCase))
+                yield return d;
+        }
+    }
+
     public override Task<RuleResult> ScanAsync(ScanContext ctx)
     {
         var res = new RuleResult
@@ -65,10 +79,9 @@ public sealed class BrowserCacheRule : RuleBase
 
         if (!Directory.Exists(_userDataDir)) return Task.FromResult(res);
 
-        foreach (var profile in ProfileCandidates)
+        // 动态枚举全部 profile(Default / Profile N / Guest),不受硬编码数量限制
+        foreach (var pdir in EnumerateProfiles(_userDataDir))
         {
-            var pdir = System.IO.Path.Combine(_userDataDir, profile);
-            if (!Directory.Exists(pdir)) continue;
             foreach (var sub in CacheSubDirs)
             {
                 var cdir = System.IO.Path.Combine(pdir, sub);
