@@ -176,6 +176,7 @@ ZH = {
     "settings.row.quarantine.days": "隔离区保留时间", "settings.row.quarantine.days.d": "到期后自动永久删除",
     "settings.row.autoclean": "自动清理", "settings.row.autoclean.d": "按计划自动清理临时文件与缓存等安全项目",
     "settings.row.autoclean.freq": "自动清理频率", "settings.row.autoclean.freq.d": "应用运行期间在后台执行",
+    "settings.row.scheduled": "关闭时也自动清理（计划任务）", "settings.row.scheduled.d": "通过 Windows 计划任务每天 12:00 静默清理，应用未运行时也生效；主应用运行中时自动让路",
     "settings.row.notifydisk": "磁盘空间不足提醒", "settings.row.notifydisk.d": "系统盘剩余不足 10% 时提醒（低频，不打扰）",
     "settings.row.notifyauto": "自动清理结果通知", "settings.row.notifyweekly": "每周空间报告",
     "settings.row.notifynews": "产品消息", "settings.row.notifynews.d": "新功能与活动通知，默认关闭",

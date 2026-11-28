@@ -506,6 +506,8 @@ flotter Lauf!</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.d">Nicht-Cache-Dateien landen zuerst in Quarantäne, wiederherstellbar (empfohlen)</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">Quarantäne-Aufbewahrung</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">Nach Ablauf automatisch endgültig gelöscht</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled">Automatisch auch bei geschlossener App (geplante Aufgabe)</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled.d">Eine Windows-Aufgabe führt täglich um 12:00 eine stille Bereinigung aus, auch wenn die App geschlossen ist</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">Anonyme Nutzungsstatistiken</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats.d">Würde nur Nutzungszähler und Fehlercodes melden — dieser Build sendet nie etwas</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">Design</sys:String>

@@ -506,6 +506,8 @@ plus fluide !</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.d">Les fichiers non-cache vont d'abord en quarantaine, restaurables (recommandé)</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">Conservation en quarantaine</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">Suppression automatique après expiration</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled">Nettoyage même fermé (tâche planifiée)</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled.d">Une tâche Windows exécute un nettoyage silencieux chaque jour à 12:00, même si l'application est fermée</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">Statistiques anonymes</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats.d">Compteurs d'utilisation et codes d'erreur uniquement — cette version n'envoie rien</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">Thème</sys:String>

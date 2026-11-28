@@ -33,6 +33,26 @@ public partial class App : Application
             return;
         }
 
+        // —— 无头自动清理(Windows 计划任务触发;主应用运行中时静默退出) ——
+        if (e.Args.Any(a => a == "--autoclean"))
+        {
+            // 主应用已在运行:其内部定时器会执行自动清理,无头实例直接让路。
+            // 互斥锁持有到进程退出(进程终止时 OS 自动释放),防止无头清理期间第二个实例并发清理
+            var mutex0 = new Mutex(true, "CleanMaster_SingleInstance_2F1A", out var fresh0);
+            if (!fresh0) { mutex0.Dispose(); Shutdown(0); return; }
+            SettingsService.Load();
+            // 计划任务由 ScheduledAutoClean 开关管理;AutoCleanEnabled 仅约束应用内定时器
+            if (!SettingsService.Current.ScheduledAutoClean) { Shutdown(0); return; }
+            Core.Store.CoreLocalizer.Translate = (key, fallback) =>
+            {
+                var v = TryFindResource(key) as string;
+                return string.IsNullOrEmpty(v) ? fallback : v;
+            };
+            await AutoCleanScheduler.Instance.RunOnceAsync();
+            Shutdown(0);
+            return;
+        }
+
         // —— 命令行安全自测 ——
         if (e.Args.Any(a => a == "--selftest"))
         {
@@ -120,6 +140,12 @@ public partial class App : Application
 
         // 开机自启注册
         StartupRegistration.Sync(SettingsService.Current.LaunchAtStartup);
+
+        // 计划任务状态同步(设置开关 → Windows 计划任务;启动时校准)
+        if (SettingsService.Current.ScheduledAutoClean)
+            AutoCleanScheduler.RegisterScheduledTask();
+        else
+            AutoCleanScheduler.UnregisterScheduledTask();
 
         // 自动清理调度
         AutoCleanScheduler.Instance.Initialize(win);

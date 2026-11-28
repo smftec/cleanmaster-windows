@@ -22,6 +22,8 @@ public sealed class AppSettings
     public bool AutoCleanEnabled { get; set; }
     /// <summary>daily / weekly / monthly</summary>
     public string AutoCleanFrequency { get; set; } = "weekly";
+    /// <summary>Windows 计划任务驱动的后台自动清理(应用关闭时也生效;每日 12:00)。</summary>
+    public bool ScheduledAutoClean { get; set; }
     public bool AutoCleanIncludeBrowser { get; set; } = true;
     public int SkipRecentMinutes { get; set; } = 10;
 

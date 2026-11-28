@@ -170,6 +170,7 @@ EN = {
     "settings.row.quarantine.days": "Quarantine retention", "settings.row.quarantine.days.d": "Auto-deleted permanently after expiry",
     "settings.row.autoclean": "Automatic cleaning", "settings.row.autoclean.d": "Cleans safe items such as temp files and caches on schedule",
     "settings.row.autoclean.freq": "Auto-clean frequency", "settings.row.autoclean.freq.d": "Runs in the background while the app is running",
+    "settings.row.scheduled": "Auto-clean while closed (scheduled task)", "settings.row.scheduled.d": "A Windows scheduled task runs a silent cleanup daily at 12:00, even when the app is not running; yields automatically if the app is open",
     "settings.row.notifydisk": "Low disk space alert", "settings.row.notifydisk.d": "Alerts when the system drive drops below 10% (rare, non-intrusive)",
     "settings.row.notifyauto": "Auto-clean results", "settings.row.notifyweekly": "Weekly space report",
     "settings.row.notifynews": "Product news", "settings.row.notifynews.d": "Feature and event announcements, off by default",

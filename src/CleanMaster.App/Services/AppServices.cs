@@ -286,6 +286,51 @@ public sealed class AutoCleanScheduler
         }
     }
 
+    /// <summary>计划任务名(当前用户任务,无需管理员;触发无头静默清理)。</summary>
+    public const string TaskName = "CleanMasterAutoClean";
+
+    /// <summary>注册每日计划任务(无头调用 CleanMaster.exe --autoclean)。</summary>
+    public static bool RegisterScheduledTask()
+    {
+        var exe = Environment.ProcessPath;
+        if (string.IsNullOrEmpty(exe)) return false;
+        try
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo("schtasks.exe",
+                $"/Create /F /TN \"{TaskName}\" /TR \"\\\"{exe}\\\" --autoclean\" /SC DAILY /ST 12:00")
+            {
+                CreateNoWindow = true,
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+            };
+            using var p = System.Diagnostics.Process.Start(psi)!;
+            p.WaitForExit(15000);
+            return p.ExitCode == 0;
+        }
+        catch { return false; }
+    }
+
+    /// <summary>注销计划任务(不存在视为成功)。</summary>
+    public static bool UnregisterScheduledTask()
+    {
+        try
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo("schtasks.exe",
+                $"/Delete /F /TN \"{TaskName}\"")
+            {
+                CreateNoWindow = true,
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+            };
+            using var p = System.Diagnostics.Process.Start(psi)!;
+            p.WaitForExit(15000);
+            return true;
+        }
+        catch { return false; }
+    }
+
     /// <summary>执行一次静默安全清理（仅 L0/L1 默认规则，不含隐私与回收站）。</summary>
     public async Task<(long bytes, int count)> RunOnceAsync()
     {
@@ -307,10 +352,13 @@ public sealed class AutoCleanScheduler
             })
             .ToList();
         if (requests.Count == 0) return (0, 0);
-        var summary = await svc.CleanAsync(requests, CancellationToken.None, null);
+        // CleanService 的通用 Clean 条目由本方法的 AutoClean 条目替代,避免双重记录
+        var summary = await svc.CleanAsync(requests, CancellationToken.None, null, logHistory: false);
         HistoryService.Add("AutoClean",
-            string.Format(Loc.T("history.autoclean.title"), Core.Utils.SizeText.OfBytes(summary.FreedBytes)),
-            string.Format(Loc.T("history.autoclean.detail"), summary.SuccessCount, summary.SkipCount),
+            string.Format(Core.Store.CoreLocalizer.T("history.autoclean.title", "自动清理了 {0}"),
+                Core.Utils.SizeText.OfBytes(summary.FreedBytes)),
+            string.Format(Core.Store.CoreLocalizer.T("history.autoclean.detail", "成功 {0}，跳过 {1}"),
+                summary.SuccessCount, summary.SkipCount),
             summary.FreedBytes);
         return (summary.FreedBytes, summary.SuccessCount + summary.QuarantineCount);
     }

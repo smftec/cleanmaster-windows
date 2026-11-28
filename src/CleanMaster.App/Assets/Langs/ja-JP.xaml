@@ -506,6 +506,8 @@
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.d">キャッシュ以外のファイルは先に隔離され復元可能（推奨）</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">隔離保持期間</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">期限を過ぎると自動的に完全削除</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled">未起動時も自動クリーンアップ（スケジュールタスク）</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled.d">Windows のスケジュールタスクが毎日 12:00 にサイレントクリーンアップを実行。アプリ未起動時も有効</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">匿名利用統計</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats.d">機能利用回数とエラーコードのみ。このビルドでは一切送信しません</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">テーマ</sys:String>

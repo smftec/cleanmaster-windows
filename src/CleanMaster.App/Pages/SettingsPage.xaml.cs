@@ -157,6 +157,13 @@ public partial class SettingsPage : Page
             if (freqBox.SelectedItem is ComboBoxItem it) { _s.AutoCleanFrequency = (string)it.Tag!; Save(); }
         };
         CleanSection.Children.Add(Row(Services.Loc.T("settings.row.autoclean.freq"), Services.Loc.T("settings.row.autoclean.freq.d"), freqBox));
+        CleanSection.Children.Add(Row(Services.Loc.T("settings.row.scheduled"), Services.Loc.T("settings.row.scheduled.d"),
+            Toggle(_s.ScheduledAutoClean, v =>
+            {
+                _s.ScheduledAutoClean = v;
+                if (v) AutoCleanScheduler.RegisterScheduledTask();
+                else AutoCleanScheduler.UnregisterScheduledTask();
+            })));
 
         RenderConfigRow();
 
@@ -435,6 +442,10 @@ public partial class SettingsPage : Page
         Services.ThemeManager.ApplyFromSettings();
         Services.Loc.ApplyFromSettings();
         StartupRegistration.Sync(CleanMaster.Core.Store.SettingsService.Current.LaunchAtStartup);
+        if (CleanMaster.Core.Store.SettingsService.Current.ScheduledAutoClean)
+            AutoCleanScheduler.RegisterScheduledTask();
+        else
+            AutoCleanScheduler.UnregisterScheduledTask();
         GeneralSection.Children.Clear();
         CleanSection.Children.Clear();
         ExclusionList.Children.Clear();

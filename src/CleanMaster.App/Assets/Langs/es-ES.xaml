@@ -506,6 +506,8 @@ Los archivos restaurables irán a la cuarentena.</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.d">Los archivos que no son caché van primero a cuarentena (recomendado)</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">Retención en cuarentena</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">Se eliminan automáticamente al expirar</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled">Limpieza con la app cerrada (tarea programada)</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled.d">Una tarea de Windows ejecuta una limpieza silenciosa cada día a las 12:00, incluso sin la app abierta</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">Estadísticas anónimas</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats.d">Solo recuentos y códigos de error; esta versión no envía nada</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">Tema</sys:String>

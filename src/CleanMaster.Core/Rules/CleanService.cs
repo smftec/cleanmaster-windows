@@ -24,7 +24,8 @@ public sealed class CleanService
     public async Task<CleanSummary> CleanAsync(
         IReadOnlyList<CleanRequestRule> requests,
         CancellationToken ct,
-        IProgress<CleanProgress>? progress)
+        IProgress<CleanProgress>? progress,
+        bool logHistory = true)
     {
         var summary = new CleanSummary();
         var settings = SettingsService.Current;
@@ -111,7 +112,7 @@ public sealed class CleanService
             }
             sw.Stop();
         }
-        Finalize(summary);
+        if (logHistory) Finalize(summary);
         return summary;
     }
 

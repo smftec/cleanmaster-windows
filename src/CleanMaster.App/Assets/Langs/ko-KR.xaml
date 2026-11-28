@@ -506,6 +506,8 @@
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.d">캐시가 아닌 파일은 먼저 격리되어 복원 가능(권장)</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">격리 보관 기간</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">만료 후 자동 영구 삭제</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled">미실행 중에도 자동 정리(예약 작업)</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled.d">Windows 예약 작업이 매일 12:00에 조용히 정리를 실행. 앱이 꺼져 있어도 유효</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">익명 통계</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats.d">기능 사용 수와 오류 코드만 전송 대상. 이 빌드는 아무것도 전송하지 않습니다</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">테마</sys:String>

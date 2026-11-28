@@ -505,6 +505,8 @@
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.d">非快取類檔案先進入隔離區，可隨時還原（建議開啟）</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">隔離區保留時間</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">到期後自動永久刪除</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled">关闭时也自动清理（计划任务）</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled.d">通过 Windows 计划任务每天 12:00 静默清理，应用未运行时也生效；主应用运行中时自动让路</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">匿名使用統計</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats.d">僅上報功能使用次數與錯誤碼，不含任何檔案資訊；目前版本完全不上傳資料</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">主題</sys:String>

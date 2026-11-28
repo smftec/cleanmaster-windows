@@ -506,6 +506,8 @@ a smoother run!</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.d">Non-cache files go to quarantine first, restorable (recommended)</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">Quarantine retention</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">Auto-deleted permanently after expiry</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled">Auto-clean while closed (scheduled task)</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.row.scheduled.d">A Windows scheduled task runs a silent cleanup daily at 12:00, even when the app is not running; yields automatically if the app is open</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">Anonymous usage stats</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats.d">Would only report feature counts and error codes — this build never uploads anything</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">Theme</sys:String>
