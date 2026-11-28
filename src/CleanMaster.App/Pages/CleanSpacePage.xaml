@@ -1,6 +1,7 @@
 <Page x:Class="CleanMaster.App.Pages.CleanSpacePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="clr-namespace:CleanMaster.App.Controls"
       FontFamily="Microsoft YaHei UI">
     <Grid>
         <Grid.RowDefinitions>
@@ -90,7 +91,8 @@
             <!-- 扫描中 -->
             <StackPanel x:Name="GroupScanPanel" Visibility="Collapsed" VerticalAlignment="Center"
                         HorizontalAlignment="Center">
-                <ProgressBar x:Name="GroupScanBar" Maximum="100" Value="0" Width="260" Height="6"/>
+                <controls:RingGauge x:Name="GroupScanRing" Width="120" Height="120" StrokeThickness="9"
+                                    HorizontalAlignment="Center" Margin="0,0,0,6"/>
                 <TextBlock x:Name="GroupScanText" Text="{DynamicResource common.scanning}" FontSize="13"
                            Foreground="{DynamicResource TextSecondaryBrush}"
                            HorizontalAlignment="Center" Margin="0,14,0,0"/>

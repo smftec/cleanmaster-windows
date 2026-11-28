@@ -110,6 +110,57 @@ public sealed class SettingsService
     /// <summary>设置修订号:每次落盘自增。扫描结果缓存据此判断是否需要重扫。</summary>
     public static int Revision { get; private set; }
 
+    /// <summary>导出当前设置为 JSON 字符串(含版本标记,供换机/重装迁移)。</summary>
+    public static string ExportSettings()
+    {
+        var payload = new
+        {
+            app = "CleanMaster",
+            version = 1,
+            exportedAt = DateTime.Now,
+            settings = Current,
+        };
+        return JsonSerializer.Serialize(payload, new JsonSerializerOptions
+        {
+            WriteIndented = true,
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        });
+    }
+
+    /// <summary>从 JSON 导入设置并落盘。成功返回 true;文件格式不符返回 false。</summary>
+    public static bool ImportSettings(string json)
+    {
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(json);
+            var root = doc.RootElement;
+            if (!root.TryGetProperty("app", out var appEl) ||
+                appEl.GetString() != "CleanMaster")
+                return false;
+            if (!root.TryGetProperty("settings", out var settingsEl))
+                return false;
+            var imported = settingsEl.Deserialize<AppSettings>(new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true,
+            });
+            if (imported == null) return false;
+            _current = imported;
+            Save();
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>重置为出厂默认设置并落盘(不影响隔离区/历史数据)。</summary>
+    public static void ResetToDefault()
+    {
+        _current = new AppSettings();
+        Save();
+    }
+
     public static void Save()
     {
         lock (Lock)

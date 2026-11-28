@@ -446,6 +446,21 @@
     <sys:String xml:space="preserve" x:Key="settings.btn.addexclude">除外フォルダを追加</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.addwhitelist">ホワイトリストに追加</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.openlog">データフォルダーを開く</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.badfile">ファイル形式が正しくないため読み込めません</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.desc">全設定をファイルに書き出して他の PC へ移行、バックアップから復元、または工場出荷状態に戻せます。隔離区と履歴は含まれません。</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.export">書き出し</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.exported">設定を {0} に書き出しました</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.failed">操作に失敗：</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.import">読み込み</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.imported">設定を読み込んで適用しました</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.pickexport">設定ファイルの保存先</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.pickimport">読み込む設定ファイルを選択</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.reset">既定に戻す</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetbtn">既定に戻す</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetdone">既定の設定に戻しました</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetmsg">すべての設定が工場出荷状態に戻ります。隔離区と履歴には影響しません。取り消せません。</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resettitle">既定の設定に戻しますか？</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.title">設定の管理</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.add">ディレクトリを追加</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.desc">毎回のスキャンで清理したいキャッシュ系ディレクトリを追加します。デスクトップ/ドキュメント/画像/ダウンロードなどのユーザーデータは保護対象のため清理されません。</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.empty">カスタムディレクトリはまだありません</sys:String>

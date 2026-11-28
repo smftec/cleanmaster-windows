@@ -12,6 +12,7 @@ public partial class CleanSpacePage : Page, IParamPage
     private readonly MainWindow _main;
     private readonly ScannerService _scanner = new();
     private readonly CleanService _cleaner = new();
+    private Controls.RingGauge? _groupScanRing;
     private int _tab;
     private CancellationTokenSource? _scanCts;
 
@@ -109,7 +110,8 @@ public partial class CleanSpacePage : Page, IParamPage
         var ct = _scanCts.Token;
         GroupScanPanel.Visibility = Visibility.Visible;
         RulesHost.Visibility = Visibility.Collapsed;
-        GroupScanBar.Value = 0;
+        _groupScanRing = GroupScanPanel.Children.OfType<Controls.RingGauge>().FirstOrDefault();
+        _groupScanRing?.SetPercent(0);
         GroupScanText.Text = Services.Loc.T("common.scanning");
         GroupScanDetailText.Text = "";
         try
@@ -119,9 +121,8 @@ public partial class CleanSpacePage : Page, IParamPage
             var lastBytes = -1L;
             var progress = new Progress<ScanProgress>(p =>
             {
-                GroupScanBar.Value = p.RuleTotal > 0 ? p.RuleIndex * 100.0 / p.RuleTotal : 0;
+                _groupScanRing?.SetPercent(p.RuleTotal > 0 ? p.RuleIndex * 100.0 / p.RuleTotal : 0);
                 GroupScanText.Text = string.Format(Services.Loc.T("clean.scan.detail"), p.RuleIndex, p.RuleTotal);
-                GroupScanDetailText.Text = string.IsNullOrEmpty(p.Detail) ? "" : p.Detail;
                 if (p.FoundBytes != lastBytes)
                 {
                     lastBytes = p.FoundBytes;

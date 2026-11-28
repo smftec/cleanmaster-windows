@@ -446,6 +446,21 @@ a smoother run!</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.addexclude">Add excluded folder</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.addwhitelist">Add whitelisted file/folder</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.openlog">Open data folder</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.badfile">Unrecognized file format — import failed</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.desc">Export all settings to a file to migrate to another PC, import a backup, or restore factory defaults. Quarantine and history data are not included.</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.export">Export</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.exported">Settings exported to {0}</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.failed">Operation failed: </sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.import">Import</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.imported">Settings imported and applied</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.pickexport">Save settings file</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.pickimport">Choose a settings file to import</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.reset">Restore defaults</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetbtn">Restore defaults</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetdone">Defaults restored</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetmsg">All settings return to factory defaults. Quarantine and cleaning history are not affected. This cannot be undone.</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resettitle">Restore default settings?</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.title">Settings management</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.add">Add folder</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.desc">Add cache-type folders you want cleaned on every scan (e.g. a downloader's cache). User data folders (Desktop/Documents/Pictures/Downloads) are protected and never cleaned.</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.empty">No custom clean folders yet</sys:String>

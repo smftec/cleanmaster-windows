@@ -446,6 +446,21 @@ flotter Lauf!</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.addexclude">Ausgeschlossenen Ordner hinzufügen</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.addwhitelist">Datei/Ordner zur Whitelist</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.openlog">Datenordner öffnen</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.badfile">Dateiformat nicht erkannt — Import fehlgeschlagen</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.desc">Alle Einstellungen für den Umzug auf einen anderen PC exportieren, ein Backup importieren oder auf Werkseinstellungen zurücksetzen. Quarantäne und Verlauf sind nicht enthalten.</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.export">Exportieren</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.exported">Einstellungen exportiert nach {0}</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.failed">Vorgang fehlgeschlagen: </sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.import">Importieren</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.imported">Einstellungen importiert und angewendet</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.pickexport">Einstellungsdatei speichern</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.pickimport">Zu importierende Einstellungsdatei wählen</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.reset">Zurücksetzen</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetbtn">Zurücksetzen</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetdone">Standardeinstellungen wiederhergestellt</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetmsg">Alle Einstellungen kehren zu den Werkseinstellungen zurück. Quarantäne und Verlauf bleiben unberührt. Nicht rückgängig machbar.</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resettitle">Auf Standardeinstellungen zurücksetzen?</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.title">Einstellungen verwalten</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.add">Ordner hinzufügen</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.desc">Füge Cache-Ordner hinzu, die bei jedem Scan bereinigt werden. Benutzerdaten (Desktop/Dokumente/Bilder/Downloads) sind geschützt und werden nie bereinigt.</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.empty">Noch keine eigenen Ordner</sys:String>

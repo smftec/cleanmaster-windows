@@ -446,6 +446,21 @@ plus fluide !</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.addexclude">Ajouter un dossier exclu</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.addwhitelist">Ajouter à la liste blanche</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.openlog">Ouvrir le dossier de données</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.badfile">Format de fichier non reconnu — import impossible</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.desc">Exportez tous les réglages vers un fichier pour les migrer vers un autre PC, importez une sauvegarde ou restaurez les valeurs d'usine. Quarantaine et historique non inclus.</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.export">Exporter</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.exported">Réglages exportés vers {0}</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.failed">Échec : </sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.import">Importer</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.imported">Réglages importés et appliqués</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.pickexport">Enregistrer le fichier de réglages</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.pickimport">Choisir un fichier de réglages à importer</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.reset">Réinitialiser</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetbtn">Réinitialiser</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetdone">Réglages par défaut restaurés</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetmsg">Tous les réglages reviennent aux valeurs d'usine. Quarantaine et historique ne sont pas affectés. Irréversible.</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resettitle">Restaurer les réglages par défaut ?</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.title">Gestion des réglages</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.add">Ajouter un dossier</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.desc">Ajoutez des dossiers de type cache à nettoyer à chaque analyse. Les données utilisateur (Bureau/Documents/Images/Téléchargements) sont protégées et jamais nettoyées.</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.empty">Aucun dossier personnalisé</sys:String>

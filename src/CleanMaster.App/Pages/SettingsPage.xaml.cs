@@ -158,6 +158,8 @@ public partial class SettingsPage : Page
         };
         CleanSection.Children.Add(Row(Services.Loc.T("settings.row.autoclean.freq"), Services.Loc.T("settings.row.autoclean.freq.d"), freqBox));
 
+        RenderConfigRow();
+
         // —— 排除目录与白名单 ——
         RenderExclusions();
 
@@ -328,6 +330,119 @@ public partial class SettingsPage : Page
         {
             card.BringIntoView();
         }
+    }
+
+    // ————— 配置管理(导出/导入/重置) —————
+
+    private void RenderConfigRow()
+    {
+        var row = new Grid { Margin = new Thickness(0, 14, 0, 0) };
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+        var sp = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+        sp.Children.Add(new TextBlock
+        {
+            Text = Services.Loc.T("settings.cfg.title"),
+            FontSize = 13,
+            Foreground = (Brush)FindResource("TextPrimaryBrush"),
+        });
+        sp.Children.Add(new TextBlock
+        {
+            Text = Services.Loc.T("settings.cfg.desc"),
+            FontSize = 11.5,
+            Foreground = (Brush)FindResource("TextTertiaryBrush"),
+            Margin = new Thickness(0, 3, 0, 0),
+            TextWrapping = TextWrapping.Wrap,
+        });
+        Grid.SetColumn(sp, 0);
+        row.Children.Add(sp);
+
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        void AddBtn(string key, System.Windows.RoutedEventHandler h)
+        {
+            var b = new Button { Content = Services.Loc.T(key), Style = (Style)FindResource("SmallSecondaryButton"), Margin = new Thickness(8, 0, 0, 0) };
+            b.Click += h;
+            buttons.Children.Add(b);
+        }
+        AddBtn("settings.cfg.export", BtnExportCfg_Click);
+        AddBtn("settings.cfg.import", BtnImportCfg_Click);
+        AddBtn("settings.cfg.reset", BtnResetCfg_Click);
+        Grid.SetColumn(buttons, 1);
+        row.Children.Add(buttons);
+
+        GeneralSection.Children.Add(row);
+    }
+
+    private void BtnExportCfg_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.SaveFileDialog
+        {
+            Title = Services.Loc.T("settings.cfg.pickexport"),
+            FileName = "CleanMaster-settings.json",
+            Filter = "JSON|*.json",
+        };
+        if (dlg.ShowDialog() != true) return;
+        try
+        {
+            System.IO.File.WriteAllText(dlg.FileName, CleanMaster.Core.Store.SettingsService.ExportSettings());
+            _main.ShowToast(string.Format(Services.Loc.T("settings.cfg.exported"), dlg.FileName), ToastType.Success);
+        }
+        catch (Exception ex)
+        {
+            _main.ShowToast(Services.Loc.T("settings.cfg.failed") + ex.Message, ToastType.Warning);
+        }
+    }
+
+    private void BtnImportCfg_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = Services.Loc.T("settings.cfg.pickimport"),
+            Filter = "JSON|*.json",
+        };
+        if (dlg.ShowDialog() != true) return;
+        try
+        {
+            if (!CleanMaster.Core.Store.SettingsService.ImportSettings(System.IO.File.ReadAllText(dlg.FileName)))
+            {
+                _main.ShowToast(Services.Loc.T("settings.cfg.badfile"), ToastType.Warning);
+                return;
+            }
+            ApplyAfterConfigChange();
+            _main.ShowToast(Services.Loc.T("settings.cfg.imported"), ToastType.Success);
+        }
+        catch (Exception ex)
+        {
+            _main.ShowToast(Services.Loc.T("settings.cfg.failed") + ex.Message, ToastType.Warning);
+        }
+    }
+
+    private void BtnResetCfg_Click(object sender, RoutedEventArgs e)
+    {
+        if (!Services.DialogService.Confirm(_main, Services.Loc.T("settings.cfg.resettitle"),
+            Services.Loc.T("settings.cfg.resetmsg"), Services.Loc.T("settings.cfg.resetbtn"),
+            Services.Loc.T("btn.cancel"), danger: true))
+            return;
+        CleanMaster.Core.Store.SettingsService.ResetToDefault();
+        ApplyAfterConfigChange();
+        _main.ShowToast(Services.Loc.T("settings.cfg.resetdone"), ToastType.Success);
+    }
+
+    /// <summary>导入/重置后:重新应用主题与语言,重建全部设置行。</summary>
+    private void ApplyAfterConfigChange()
+    {
+        Services.ThemeManager.ApplyFromSettings();
+        Services.Loc.ApplyFromSettings();
+        StartupRegistration.Sync(CleanMaster.Core.Store.SettingsService.Current.LaunchAtStartup);
+        GeneralSection.Children.Clear();
+        CleanSection.Children.Clear();
+        ExclusionList.Children.Clear();
+        CustomCleanList.Children.Clear();
+        NotifySection.Children.Clear();
+        AdvancedSection.Children.Clear();
+        PrivacySection.Children.Clear();
+        BuildUi();
     }
 
     // ————— 自定义清理目录 —————

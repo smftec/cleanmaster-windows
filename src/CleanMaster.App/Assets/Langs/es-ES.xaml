@@ -446,6 +446,21 @@ Los archivos restaurables irán a la cuarentena.</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.addexclude">Añadir carpeta excluida</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.addwhitelist">Añadir a la lista blanca</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.btn.openlog">Abrir carpeta de datos</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.badfile">Formato de archivo no reconocido: importación fallida</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.desc">Exporta todos los ajustes a un archivo para migrarlos a otro PC, importa una copia de seguridad o restaura los valores de fábrica. Cuarentena e historial no incluidos.</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.export">Exportar</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.exported">Ajustes exportados a {0}</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.failed">Operación fallida: </sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.import">Importar</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.imported">Ajustes importados y aplicados</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.pickexport">Guardar archivo de ajustes</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.pickimport">Elige un archivo de ajustes para importar</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.reset">Restaurar</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetbtn">Restaurar</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetdone">Ajustes predeterminados restaurados</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resetmsg">Todos los ajustes vuelven a los valores de fábrica. La cuarentena y el historial no se ven afectados. No se puede deshacer.</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.resettitle">¿Restaurar los ajustes predeterminados?</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.cfg.title">Gestión de ajustes</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.add">Añadir carpeta</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.desc">Añade carpetas tipo caché para limpiar en cada análisis. Los datos de usuario (Escritorio/Documentos/Imágenes/Descargas) están protegidos y nunca se limpian.</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.custom.empty">Sin carpetas personalizadas</sys:String>
