@@ -51,7 +51,7 @@ Grab the latest build from [Releases](../../releases/latest) (SHA256 checksums i
 | **Apps** | Full uninstall-table enumeration, native uninstallers, deterministic leftover detection after uninstall (quarantined, restorable) |
 | **Toolbox** | Quarantine, file shredder, duplicate finder (content hash, cancellable), empty folder cleanup, history, system maintenance status (Storage Sense / TRIM / power plan, read-only), DNS flush, Windows shortcuts |
 | **Productivity** | `Ctrl+K` command palette (search pages / tools / actions), `Ctrl+1..8` navigation, `Esc` cancels scans, global context menus |
-| **Integration** | Light / dark / system theme, 8 UI languages, tray (follows UI language), window position memory, first-run wizard, auto-clean schedule, low-disk reminder, in-app update check |
+| **Integration** | Light / dark / system theme, 8 UI languages, tray (follows UI language), window position memory, first-run wizard, auto-clean schedule (in-app timer + **Windows scheduled task, works while closed**), low-disk reminder, in-app update check, **settings export / import / reset** |
 
 ## 🔒 Safety by Design
 
