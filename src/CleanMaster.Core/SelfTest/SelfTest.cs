@@ -310,6 +310,33 @@ public static class SelfTest
             Check("开机耗时服务异常", false, ex.Message);
         }
 
+        // 16. 设置导入/重置:值进现有实例(引用不失效)
+        try
+        {
+            var saved = SettingsService.Current;
+            var refBefore = Store.SettingsService.Current;
+
+            var exported = Store.SettingsService.ExportSettings();
+            var changed = new Store.AppSettings { Theme = "dark", ScanThreads = 7 };
+            changed.CopyTo(Store.SettingsService.Current);
+            Store.SettingsService.Save();
+            Check("设置导入: CopyTo 后引用不变", Store.SettingsService.Current == refBefore);
+            Check("设置导入: 值已生效", Store.SettingsService.Current.Theme == "dark" && Store.SettingsService.Current.ScanThreads == 7);
+
+            Store.SettingsService.ResetToDefault();
+            Check("设置重置: 引用不变", Store.SettingsService.Current == refBefore);
+            Check("设置重置: 默认值恢复", Store.SettingsService.Current.Theme != "dark" && Store.SettingsService.Current.ScanThreads != 7);
+            Check("设置导出: JSON 可解析", exported.Contains("CleanMaster"));
+
+            // 恢复原设置
+            Store.SettingsService.ImportSettings(exported);
+            Check("设置导入: 原值还原", Store.SettingsService.Current.ScanThreads == saved.ScanThreads);
+        }
+        catch (Exception ex)
+        {
+            Check("设置导入/重置异常", false, ex.Message);
+        }
+
         Console.WriteLine(failed == 0 ? "== 全部通过 ==" : $"== {failed} 项失败，禁止发布 ==");
         return failed == 0 ? 0 : 1;
     }

@@ -60,6 +60,19 @@ public sealed class AppSettings
 
     [JsonIgnore]
     public static AppSettings Default { get; } = new();
+
+    /// <summary>把 source 的全部可写属性复制进本实例(保留单例引用,配合导入/重置)。</summary>
+    public void CopyFrom(AppSettings source)
+    {
+        foreach (var prop in typeof(AppSettings).GetProperties())
+        {
+            if (!prop.CanRead || !prop.CanWrite) continue;
+            prop.SetValue(this, prop.GetValue(source));
+        }
+    }
+
+    /// <summary>把本实例的全部可写属性复制进 target。</summary>
+    public void CopyTo(AppSettings target) => target.CopyFrom(this);
 }
 
 public sealed class SettingsService
@@ -129,7 +142,8 @@ public sealed class SettingsService
         });
     }
 
-    /// <summary>从 JSON 导入设置并落盘。成功返回 true;文件格式不符返回 false。</summary>
+    /// <summary>从 JSON 导入设置并落盘。成功返回 true;文件格式不符返回 false。
+    /// 值复制进现有实例(界面持有旧引用,直接替换会导致写入丢失)。</summary>
     public static bool ImportSettings(string json)
     {
         try
@@ -146,7 +160,7 @@ public sealed class SettingsService
                 PropertyNameCaseInsensitive = true,
             });
             if (imported == null) return false;
-            _current = imported;
+            imported.CopyTo(Current);
             Save();
             return true;
         }
@@ -156,10 +170,10 @@ public sealed class SettingsService
         }
     }
 
-    /// <summary>重置为出厂默认设置并落盘(不影响隔离区/历史数据)。</summary>
+    /// <summary>重置为出厂默认设置并落盘(不影响隔离区/历史数据)。值复制进现有实例。</summary>
     public static void ResetToDefault()
     {
-        _current = new AppSettings();
+        new AppSettings().CopyTo(Current);
         Save();
     }
 
